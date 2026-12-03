@@ -1,7 +1,8 @@
 import { Droplets, Wind, Thermometer, Eye } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
-import { WeatherIcon, weatherDescription } from "./WeatherIcon"
+import { WeatherIcon } from "./WeatherIcon"
+import { formatLocalDate, formatLocalTime, weatherDescription } from "@/lib/weather"
 import type { WeatherResponse, GeoLocation } from "@/types/weather"
 
 interface WeatherCardProps {
@@ -23,8 +24,9 @@ function StatItem({ icon, label, value }: { icon: React.ReactNode; label: string
 
 export function WeatherCard({ weather, location }: WeatherCardProps) {
   const { current, daily } = weather
-  const sunrise = new Date(daily.sunrise[0]).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-  const sunset = new Date(daily.sunset[0]).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+  // Open-Meteo returns times in the place's own time zone, so show them as-is.
+  const sunrise = formatLocalTime(daily.sunrise[0])
+  const sunset = formatLocalTime(daily.sunset[0])
 
   const locationLabel = [location.name, location.admin1, location.country]
     .filter(Boolean)
@@ -35,7 +37,7 @@ export function WeatherCard({ weather, location }: WeatherCardProps) {
       <CardHeader className="pb-2">
         <CardTitle className="text-xl">{locationLabel}</CardTitle>
         <CardDescription>
-          {new Date().toLocaleDateString([], { weekday: "long", year: "numeric", month: "long", day: "numeric" })}
+          {formatLocalDate(current.time)} · local time {formatLocalTime(current.time)}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">

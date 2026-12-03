@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { WeatherCard } from "@/components/WeatherCard"
 import { AdviceCard } from "@/components/AdviceCard"
 import { useWeather } from "@/hooks/useWeather"
+import { MAX_QUERY_LENGTH } from "@/lib/weather"
 
 export default function App() {
   const { weather, location, advice, loading, error, searchCity, fetchByGeolocation } = useWeather()
@@ -13,7 +14,7 @@ export default function App() {
 
   function handleSearch(e: FormEvent) {
     e.preventDefault()
-    if (query.trim()) searchCity(query.trim())
+    searchCity(query)
   }
 
   return (
@@ -34,6 +35,8 @@ export default function App() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search a city..."
+              aria-label="City"
+              maxLength={MAX_QUERY_LENGTH}
               className="bg-white/80"
             />
             <Button type="submit" disabled={loading} size="icon" aria-label="Search">
