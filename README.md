@@ -1,6 +1,6 @@
 # WeatherWear
 
-[![check](https://github.com/mprathirao-stack/weatherApp/actions/workflows/check.yml/badge.svg)](https://github.com/mprathirao-stack/weatherApp/actions/workflows/check.yml)
+[![check](https://github.com/mprathirao-stack/weather-wear/actions/workflows/check.yml/badge.svg)](https://github.com/mprathirao-stack/weather-wear/actions/workflows/check.yml)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
 A small web app that answers one everyday question: **do I need an umbrella, sunscreen or a
@@ -50,7 +50,7 @@ manager and test runner) · oxlint · GitHub Actions
 Needs [Bun](https://bun.sh).
 
 ```bash
-git clone https://github.com/mprathirao-stack/weatherApp && cd weatherApp
+git clone https://github.com/mprathirao-stack/weather-wear && cd weather-wear
 bun install
 bun run dev
 ```
