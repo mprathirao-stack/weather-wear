@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "weather-app",
+      "name": "weather-wear",
       "dependencies": {
         "@radix-ui/react-slot": "^1.3.0",
         "class-variance-authority": "^0.7.1",

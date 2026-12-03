@@ -66,6 +66,14 @@ bun run check
 
 ## How it works
 
+```mermaid
+flowchart LR
+    Q["City typed in<br/>or my location"] --> G["geocodeCity<br/>Open-Meteo place search"]
+    G --> F["fetchForecast<br/>now + today, local time zone"]
+    F --> A["computeAdvice<br/>umbrella, sunscreen, jacket"]
+    A --> U["Two cards:<br/>weather and advice"]
+```
+
 1. **Search.** `normalizeCityQuery` cleans the input; `geocodeCity` asks Open-Meteo's place
    search for the best match and checks it has a name and coordinates.
 2. **Forecast.** `fetchForecast` requests current conditions and today's summary for those
