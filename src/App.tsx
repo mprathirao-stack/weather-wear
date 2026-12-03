@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react"
+import { useEffect, useState, type FormEvent } from "react"
 import { MapPin, Search, RefreshCw, CloudSun, AlertCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -10,11 +10,20 @@ import { MAX_QUERY_LENGTH } from "@/lib/weather"
 
 export default function App() {
   const { weather, location, advice, loading, error, searchCity, fetchByGeolocation } = useWeather()
-  const [query, setQuery] = useState("")
+  const [query, setQuery] = useState(() => new URLSearchParams(window.location.search).get("city") ?? "")
+
+  // A link like /?city=London opens straight to that city's forecast.
+  useEffect(() => {
+    const city = new URLSearchParams(window.location.search).get("city")
+    if (city) searchCity(city)
+  }, [searchCity])
 
   function handleSearch(e: FormEvent) {
     e.preventDefault()
     searchCity(query)
+    const url = new URL(window.location.href)
+    url.searchParams.set("city", query.trim())
+    window.history.replaceState(null, "", url)
   }
 
   return (
